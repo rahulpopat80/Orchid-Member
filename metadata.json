@@ -1,0 +1,6 @@
+{
+  "name": "Orchid Heights Intercom",
+  "description": "ઓર્કિડ હાઇટ્સ સોસાયટી માટે સીક્યોરીટી, સભ્યો અને એડમીન પેનલ સાથેનું વિઝિટર મેનેજમેન્ટ અને રિયલ-ટાઇમ ઇન્ટરકોમ સિસ્ટમ.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
