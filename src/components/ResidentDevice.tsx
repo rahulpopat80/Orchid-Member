@@ -89,6 +89,19 @@ export default function ResidentDevice({ onLogin, onUpdateMember, onChangePasswo
     }
   };
 
+  const handleQuickLogin = async (flatId: string, pass: string) => {
+    setLoginFlat(flatId);
+    setLoginPass(pass);
+    setAuthError(null);
+    setLoginLoading(true);
+    const res = await onLogin(flatId, pass);
+    setLoginLoading(false);
+
+    if (!res.success) {
+      setAuthError(res.error || "ખોટો પાસવર્ડ.");
+    }
+  };
+
   const handlePasswordChangeSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setPassError(null);
@@ -265,12 +278,36 @@ export default function ResidentDevice({ onLogin, onUpdateMember, onChangePasswo
               <LogIn className="w-4 h-4" />
               {loginLoading ? "વેરીફાય થઈ રહ્યું છે..." : "લૉગિન કરો (Login)"}
             </button>
+
+            <div className="pt-2 border-t border-gray-100">
+              <span className="block text-[9px] font-bold text-slate-400 uppercase tracking-widest text-center mb-2">ઝડપી ટેસ્ટ લૉગિન (Quick Test login)</span>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleQuickLogin("A-101", "Admin123")}
+                  disabled={loginLoading}
+                  className="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 py-1.5 px-2 rounded-lg text-[10px] font-bold transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5"
+                >
+                  <span className="text-emerald-900">ફ્લેટ A-101</span>
+                  <span className="text-[8px] opacity-75 font-normal">Admin123</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleQuickLogin("B-202", "Admin123")}
+                  disabled={loginLoading}
+                  className="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 py-1.5 px-2 rounded-lg text-[10px] font-bold transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5"
+                >
+                  <span className="text-emerald-900">ફ્લેટ B-202</span>
+                  <span className="text-[8px] opacity-75 font-normal">Admin123</span>
+                </button>
+              </div>
+            </div>
           </form>
         </div>
 
         {/* Demo Account Tip */}
         <div className="bg-emerald-50 border border-emerald-100 p-2.5 rounded-xl text-[9px] text-emerald-800 text-center font-medium max-w-sm mx-auto">
-          ટેસ્ટ કરવા માટે: ફ્લેટ <span className="font-bold">A-101</span> અને પાસવર્ડ <span className="font-bold">Admin123</span> નાખો.
+          ટેસ્ટ કરવા માટે ઉપર આપેલા <span className="font-bold">ઝડપી ટેસ્ટ લૉગિન</span> બટનનો ઉપયોગ કરો અથવા ફ્લેટ <span className="font-bold">A-101</span> અને પાસવર્ડ <span className="font-bold">Admin123</span> જાતે નાખો.
         </div>
       </div>
     );

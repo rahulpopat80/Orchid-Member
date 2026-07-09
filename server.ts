@@ -181,10 +181,10 @@ async function startServer() {
       return res.status(400).json({ error: "વપરાશકર્તા નામ અને પાસવર્ડ જરૂરી છે" });
     }
 
-    const cleanUsername = username.trim().toUpperCase().replace(/\s+/g, "-");
+    const rawInput = username.trim().toUpperCase();
 
     // Admin login
-    if (cleanUsername === "ADMIN") {
+    if (rawInput === "ADMIN") {
       if (password === "Admin123") {
         return res.json({
           role: "admin",
@@ -198,7 +198,7 @@ async function startServer() {
     }
 
     // Security login
-    if (cleanUsername === "SECURITY") {
+    if (rawInput === "SECURITY") {
       if (password === "Security123" || password === "Admin123") {
         return res.json({
           role: "security",
@@ -212,14 +212,23 @@ async function startServer() {
     }
 
     // Resident login
-    // Accept "A-101", "A101", "A 101" -> "A-101"
-    let formattedFlatId = cleanUsername;
-    if (!formattedFlatId.includes("-") && formattedFlatId.length > 2) {
-      const wing = formattedFlatId.charAt(0);
-      const num = formattedFlatId.substring(1);
-      if ((wing === "A" || wing === "B") && !isNaN(Number(num))) {
-        formattedFlatId = `${wing}-${num}`;
-      }
+    // Extract Wing (A or B) and the flat number from any format (e.g., "A-101", "A 101", "101-A", "a101", "A - 101")
+    let wing = "";
+    let num = "";
+
+    const letters = rawInput.match(/[A-B]/g);
+    const digits = rawInput.match(/\d+/g);
+
+    if (letters && letters.length > 0 && digits && digits.length > 0) {
+      wing = letters[0]; // First occurrence of A or B
+      num = digits[0];   // First number sequence
+    }
+
+    let formattedFlatId = "";
+    if (wing && num) {
+      formattedFlatId = `${wing}-${num}`;
+    } else {
+      formattedFlatId = rawInput.replace(/\s+/g, "").replace(/-+/g, "-");
     }
 
     const flat = dbState.flats[formattedFlatId];
